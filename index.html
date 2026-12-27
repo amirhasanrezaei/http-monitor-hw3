@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relay | HTTP Monitoring Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header><div class="wrap row"><strong class="brand"><span aria-hidden="true">⌁</span> Relay</strong><span class="eyebrow">HTTP MONITOR</span><button id="logout" class="quiet" hidden>Sign out</button></div></header>
+  <main class="wrap">
+    <section id="account" class="access">
+      <div class="intro"><p class="eyebrow">MONITORING WORKSPACE</p><h1>Your HTTP dashboard.</h1><p>Review endpoint health, compare daily checks and inspect the alerts behind a failure.</p></div>
+      <form id="auth" class="panel"><h2 id="auth-title">Sign in</h2>
+        <label>Username<input id="username" autocomplete="username" required pattern="[a-zA-Z0-9_]{3,32}" title="Use 3–32 letters, digits or underscores."></label>
+        <small>3–32 letters, digits or underscores. Case-sensitive.</small>
+        <label>Password<input id="password" type="password" autocomplete="current-password" required></label><small>8–64 characters.</small>
+        <button id="authenticate">Sign in</button> <button type="button" class="quiet" id="switch">Create an account</button>
+        <p id="auth-msg" role="status"></p>
+      </form>
+    </section>
+    <section id="workspace" hidden>
+      <p class="eyebrow">MONITORING WORKSPACE</p><h1>Endpoint overview</h1>
+      <div class="panel"><div class="row"><h2>Monitored URLs</h2><button class="quiet" id="refresh">Refresh</button></div>
+        <p id="list-msg" role="status"></p><div id="list"></div>
+      </div>
+      <div class="columns">
+        <form class="panel" id="settings"><p class="eyebrow">CONFIGURATION</p><h2 id="settings-title">Add a URL</h2>
+          <label>Endpoint URL<input id="url" type="url" maxlength="2048" pattern="https?://\S+" required placeholder="https://"></label>
+          <label>Interval in seconds (30–300)<input id="interval" type="number" min="30" max="300" required value="30"></label>
+          <label>Failure threshold (0–100)<input id="threshold" type="number" min="0" max="100" required value="3"></label>
+          <button id="save">Add URL</button> <button type="button" class="quiet" id="cancel" hidden>Cancel edit</button>
+          <p id="save-msg" role="status"></p><pre id="receipt" hidden></pre>
+        </form>
+        <form class="panel" id="reports"><p class="eyebrow">REPORTING</p><h2>Endpoint activity</h2>
+          <label>Monitored URL<select id="selected" required></select></label>
+          <label>Statistics date<input type="date" id="day" required min="0001-01-01" max="9999-12-31"></label>
+          <small>The selected day is interpreted in UTC. Alerts cover all dates.</small>
+          <button id="load">Load activity</button><p id="report-msg" role="status"></p>
+          <section><h3>Daily statistics</h3><div id="stats" aria-live="polite"></div></section>
+          <section><h3>Alert history</h3><div id="alerts" aria-live="polite"></div></section>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
